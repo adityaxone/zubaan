@@ -57,7 +57,8 @@ async function poll() {
 }
 
 function connect() {
-  setInterval(poll, 2000);
+  setInterval(() => { if (!document.hidden) poll(); }, 2000);
+  if (config.realtime === false) return; // serverless host: polling only
   const es = new EventSource(`/api/stream?user=${uid}`);
   es.onmessage = ev => {
     const p = JSON.parse(ev.data);
