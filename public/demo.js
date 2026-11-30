@@ -84,6 +84,18 @@ async function refresh() {
   $('deals').innerHTML = s.deals.slice().reverse().map(d => `<tr><td>${d.type}</td><td>${name(d.debtor_id)} → ${name(d.creditor_id)}</td><td>${fmt(d.amount_inr)}</td><td>${d.type === 'KAAM' ? '/mo' : fmt(d.balance.bal)}</td><td>${d.due_date || '—'}</td><td>${d.status}</td></tr>`).join('') || '<tr><td colspan="6">No deals yet</td></tr>';
   $('log').innerHTML = s.events.slice().reverse().map(e => `<div title="${JSON.stringify(e.payload).replace(/"/g, '&quot;')}">${e.created_at.slice(5, 16).replace('T', ' ')} · ${e.type} ${e.deal_id ? '· ' + e.deal_id : ''} ${JSON.stringify(e.payload)}</div>`).join('');
 }
+// ?video: a 1280x720 recording layout with a caption panel (used for the demo video)
+if (new URLSearchParams(location.search).has('video')) {
+  document.body.classList.add('video');
+  for (const f of ['left', 'right']) $(f).src = $(f).src.replace('embed=1', 'embed=1&video=1');
+  const cap = document.createElement('div');
+  cap.className = 'vcap';
+  cap.innerHTML = '<div class="vstep" id="vstep"></div><h2 id="vtitle"></h2><p id="vtext"></p><div class="vfoot">ज़ुबान · Zubaan</div>';
+  document.querySelector('.stage').appendChild(cap);
+  window.setCaption = (step, title, text) => { $('vstep').textContent = step; $('vtitle').textContent = title; $('vtext').textContent = text; };
+  window.pickRight = pickRight;
+}
+
 renderScript();
 refresh();
 setInterval(refresh, 2000);

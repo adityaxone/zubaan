@@ -20,6 +20,7 @@ const spokenIds = new Set();
 const waitingAudio = new Set();
 
 if (embed) document.body.classList.add('embed');
+if (new URLSearchParams(location.search).has('video')) { $('unlock').hidden = true; showEn = true; }
 $('enToggle').classList.toggle('on', showEn);
 
 // ---------------- boot ----------------
