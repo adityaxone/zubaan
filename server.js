@@ -74,7 +74,8 @@ async function route(req, res) {
     if (p === '/api/stream') {
       const uid = q.get('user');
       if (!userExists(uid)) return json(res, 404, { error: 'unknown user' });
-      res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' });
+      res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache, no-transform', connection: 'keep-alive', 'x-accel-buffering': 'no' });
+      res.write(`:${' '.repeat(4096)}\n\n`); // padding so proxies/tunnels start flushing
       send(res, { type: 'hello', config: config() });
       if (!streams.has(uid)) streams.set(uid, new Set());
       streams.get(uid).add(res);

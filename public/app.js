@@ -28,7 +28,7 @@ async function load() {
   if (!r.ok) { chat.innerHTML = '<p class="sys">Unknown user.</p>'; return; }
   const s = await r.json();
   me = s.user; config = s.config; messages = s.messages;
-  for (const m of messages) spokenIds.add(m.id); // don't replay history
+  for (const m of messages) { spokenIds.add(m.id); seen.set(m.id, JSON.stringify(m)); } // don't replay history
   header(); renderAll();
 }
 function header() {
@@ -43,10 +43,25 @@ function header() {
   $('textIn').placeholder = TYPE_HINT[L];
 }
 
+// Backup for networks/tunnels that buffer the live stream: poll for changes.
+const seen = new Map();
+async function poll() {
+  try {
+    const s = await (await fetch(`/api/state?user=${uid}`, { cache: 'no-store' })).json();
+    if (s.user.language !== me.language) { me = { ...me, ...s.user }; config = { ...config, ...s.config }; header(); }
+    for (const m of s.messages) {
+      const key = JSON.stringify(m);
+      if (seen.get(m.id) !== key) { seen.set(m.id, key); const cur = messages.find(x => x.id === m.id); if (!cur || JSON.stringify(cur) !== key) upsert(m); }
+    }
+  } catch { }
+}
+
 function connect() {
+  setInterval(poll, 2000);
   const es = new EventSource(`/api/stream?user=${uid}`);
   es.onmessage = ev => {
     const p = JSON.parse(ev.data);
+    if (p.type === 'message') seen.set(p.message.id, JSON.stringify(p.message));
     if (p.type === 'message') upsert(p.message);
     else if (p.type === 'reset') location.reload();
     else if (p.type === 'user') { me = { ...me, ...p.user }; header(); }
