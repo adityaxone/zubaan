@@ -4,6 +4,16 @@ A voice-first prototype that turns spoken money promises into a record both peop
 
 Rahul says a deal out loud in Hinglish. Zubaan reads it back to him, then reads the terms to Sunil as a voice note in Bengali. Sunil confirms by voice. Both people get a receipt that holds both voice clips, with a SHA-256 hash of each. Zubaan then sends polite reminders, records repayments that both people confirm, and plays the original clips back if they disagree.
 
+## Try it live
+
+**https://zubaan-fr-6d4e.vercel.app**
+
+- Rahul's phone: https://zubaan-fr-6d4e.vercel.app/u/rahul
+- Sunil's phone: https://zubaan-fr-6d4e.vercel.app/u/sunil
+- Two-phone demo with controls: https://zubaan-fr-6d4e.vercel.app/demo
+
+Open Rahul and Sunil on two phones (or two tabs), tap **Tap to start**, and hold the button to talk. The live site runs in offline mode (browser speech, no API keys) on Vercel, with data kept in Vercel Blob.
+
 ## Run it
 
 Needs Node 22 or later.
