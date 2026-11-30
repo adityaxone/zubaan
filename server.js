@@ -60,7 +60,9 @@ function setClockTo(isoDate) {
 
 async function route(req, res) {
   const url = new URL(req.url, 'http://x');
-  const p = url.pathname;
+  // On Vercel every path is rewritten to /api/index; the original path comes in __p
+  const p = url.searchParams.get('__p') ?? url.pathname;
+  url.searchParams.delete('__p');
   const q = url.searchParams;
 
   if (req.method === 'POST') {
