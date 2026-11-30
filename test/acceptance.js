@@ -5,6 +5,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { todayIST, addDays, addMonths, endOfMonth, ymd } from '../lib/dates.js';
+import { dateText } from '../lib/i18n.js';
+const TODAY = todayIST(Date.now());
+const nm = ymd(addMonths(TODAY.slice(0, 8) + '01', 1));
+const NEXT_MONTH_END = dateText(endOfMonth(nm.y, nm.m), 'hi', TODAY);
+const TWO_WEEKS = dateText(addDays(TODAY, 14), 'hi', TODAY);
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = 3999;
@@ -70,7 +76,7 @@ try {
   console.log('\n2. Counterparty replies with different terms → renegotiated → both confirm');
   await voice('rahul', 'Maine Sunil Das ko 5k diye the, next month return karega');
   [m] = await lastBot('rahul');
-  check('one Sunil matched by full name, read back next-month date', m.prompt === 'draft_confirm' && m.text.includes('31 दिसंबर'), show(m));
+  check('one Sunil matched by full name, read back next-month date', m.prompt === 'draft_confirm' && m.text.includes(NEXT_MONTH_END), show(m));
   await act('rahul', 'yes');
   [m] = await lastBot('sunil');
   check('no consent line the second time', !m.text.includes('গলা থাকবে'), show(m));
@@ -144,7 +150,7 @@ try {
   await act('rahul', 'field:date');
   await voice('rahul', 'do hafte mein');
   [m] = await lastBot('rahul');
-  check('only the date changed, read back again', m.prompt === 'draft_confirm' && m.text.includes('₹1,500') && m.text.includes('14 दिसंबर'), show(m));
+  check('only the date changed, read back again', m.prompt === 'draft_confirm' && m.text.includes('₹1,500') && m.text.includes(TWO_WEEKS), show(m));
   await act('rahul', 'cancel');
 
   console.log('\n8. Meena: KAAM deal in Tamil');
