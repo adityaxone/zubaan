@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5d4b">
+  <title>Zubaan</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="phone">
+  <header class="top">
+    <div class="avatar" id="avatar">Z</div>
+    <div class="who">
+      <div class="title" id="title">Zubaan</div>
+      <div class="sub" id="sub">…</div>
+    </div>
+    <div class="tools">
+      <select id="lang" title="Language"></select>
+      <button id="enToggle" class="chip" title="Show English captions">EN</button>
+      <button id="mute" class="chip" title="Mute voice">🔊</button>
+    </div>
+  </header>
+
+  <main id="chat" aria-live="polite"></main>
+
+  <footer class="bottom">
+    <div id="fallbackHint" class="hint" hidden></div>
+    <form id="textForm" class="textrow" hidden>
+      <input id="textIn" autocomplete="off" placeholder="Type instead…">
+      <button type="submit" class="send" aria-label="Send">➤</button>
+    </form>
+    <div class="microw">
+      <button id="kbd" class="round" title="Type instead" aria-label="Type instead">⌨️</button>
+      <button id="mic" class="mic" aria-label="Hold to talk"><span class="dot"></span><span id="micLabel">Hold to talk</span></button>
+      <span id="timer" class="timer"></span>
+    </div>
+  </footer>
+
+  <div id="unlock" class="unlock">
+    <div class="unlock-card">
+      <div class="logo">ज़ुबान · Zubaan</div>
+      <p>Spoken money promises, agreed by both.</p>
+      <button id="unlockBtn" class="primary">Tap to start</button>
+      <p class="small">Turns on sound and the microphone.</p>
+    </div>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

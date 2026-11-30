@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zubaan · demo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="demo">
+  <div class="demo-top">
+    <h1>ज़ुबान Zubaan <span>spoken money promises, agreed by both</span></h1>
+    <div class="modes" id="modes"></div>
+  </div>
+  <div class="stage">
+    <div class="phones">
+      <div class="device">
+        <div class="label"><span>Rahul · initiator (Hindi)</span><a href="/u/rahul" target="_blank">open ↗</a></div>
+        <iframe id="left" src="/u/rahul?embed=1" allow="microphone; autoplay"></iframe>
+      </div>
+      <div class="device">
+        <div class="label">
+          <span>
+            <select id="rightPick">
+              <option value="sunil">Sunil Das · counterparty (Bengali)</option>
+              <option value="meena">Meena · domestic worker (Tamil)</option>
+              <option value="sunilv">Sunil Verma · second "Sunil" (Hindi)</option>
+            </select>
+          </span>
+          <a id="rightOpen" href="/u/sunil" target="_blank">open ↗</a>
+        </div>
+        <iframe id="right" src="/u/sunil?embed=1" allow="microphone; autoplay"></iframe>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <h2>Demo controls</h2>
+      <div class="ctl">
+        <button id="reset">↺ Reset data</button>
+        <button id="ffDue" class="hot">⏩ Fast-forward to due date</button>
+        <button data-days="1">+1 day</button>
+        <button data-days="7">+7 days</button>
+        <button id="realClock">Real clock</button>
+        <button id="mock">Mock mode</button>
+      </div>
+      <div class="clock" id="clock"></div>
+      <div class="ctl">
+        <button id="noisyR">🌀 Noisy clip → Rahul</button>
+        <button id="noisyS">🌀 Noisy clip → right phone</button>
+        <button id="fan">🔊 Play fan noise from this laptop</button>
+      </div>
+      <p class="note">Tap “Tap to start” on each phone once so it can speak. Hold the green button to talk, or use the 🧪 script lines below (they go through the same voice pipeline, without audio).</p>
+
+      <h2>Acceptance script</h2>
+      <div class="script" id="script"></div>
+
+      <h2>Deals</h2>
+      <table class="deals"><thead><tr><th>Type</th><th>Owes → to</th><th>₹</th><th>Left</th><th>Due</th><th>Status</th></tr></thead><tbody id="deals"></tbody></table>
+
+      <h2>Audit log (append-only)</h2>
+      <div class="log" id="log"></div>
+    </aside>
+  </div>
+  <script type="module" src="/static/demo.js"></script>
+</body>
+</html>

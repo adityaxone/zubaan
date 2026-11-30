@@ -1,0 +1,17 @@
+{
+  "name": "zubaan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Voice-first app that turns spoken money promises into a record both people agreed to.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/acceptance.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}

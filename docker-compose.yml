@@ -1,0 +1,19 @@
+# docker compose up --build   ->   http://localhost:3000/demo
+# Runs with no API keys (offline mode). To use Sarvam / Claude, put the keys in a
+# .env file next to this one; it is optional and never copied into the image.
+services:
+  zubaan:
+    build: .
+    image: zubaan:latest
+    ports:
+      - "3000:3000"
+    environment:
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      MOCK_PROVIDERS: ${MOCK_PROVIDERS:-false}
+    volumes:
+      - zubaan-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  zubaan-data:
