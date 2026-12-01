@@ -4,44 +4,114 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b5d4b">
-  <title>Zubaan · spoken money promises, agreed by both</title>
-  <meta name="description" content="Say a money promise out loud. Zubaan reads it back, the other person confirms in their own language, and both keep a receipt with both voices.">
-  <meta property="og:title" content="Zubaan · spoken money promises, agreed by both">
-  <meta property="og:description" content="Voice-first records of udhaar, wages and price quotes, in Hindi, Bengali, Tamil and English.">
+  <title>Zubaan · Your word, on record</title>
+  <meta name="description" content="Say a money promise out loud. Zubaan repeats it, the other person agrees in their own language, and both of you keep a receipt with both voices.">
+  <meta property="og:title" content="Zubaan · Your word, on record">
+  <meta property="og:description" content="Voice-first records of money promises, in Hindi, Bengali, Tamil and English.">
   <meta property="og:image" content="https://zubaan-app.vercel.app/static/og.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body class="home">
-  <main class="hm">
-    <div class="hm-logo">ज़ुबान · Zubaan</div>
-    <h1>Your word, on record.</h1>
-    <p class="hm-lead">Say a money promise out loud. Zubaan reads it back, the other person confirms in their own language, and both of you keep a receipt with both voices.</p>
+  <nav class="nav">
+    <a class="brand" href="/"><img src="/static/icon.svg" alt=""><span>Zubaan</span><i>ज़ुबान</i></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#try">Try it</a>
+      <a href="https://github.com/adityaxone/zubaan">GitHub</a>
+    </div>
+  </nav>
 
-    <h2>Try it with two phones</h2>
-    <p class="hm-small">Open one person on each phone (or in two tabs). Tap “Tap to start”, then hold the green button and talk.</p>
-    <div class="hm-people">
-      <a class="hm-person" href="/u/rahul"><b>Rahul</b><span>Lends money · speaks Hindi / Hinglish</span><i>Start here →</i></a>
-      <a class="hm-person" href="/u/sunil"><b>Sunil Das</b><span>Borrows · hears it in Bengali</span><i>Open on the 2nd phone →</i></a>
-      <a class="hm-person" href="/u/meena"><b>Meena</b><span>Domestic worker · Tamil</span><i>Wage deal →</i></a>
+  <header class="hero">
+    <div class="hero-text">
+      <span class="pill">🎙️ Voice-first · हिंदी · বাংলা · தமிழ் · English</span>
+      <h1>Your word,<br><span class="grad">on record.</span></h1>
+      <p class="lead">When you lend money with a promise, Zubaan listens, repeats it back, asks your friend to agree in <b>their</b> language — and keeps a receipt with <b>both your voices</b>.</p>
+      <div class="cta">
+        <a class="btn primary" href="#try">Try it on two phones →</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <div class="trust">
+        <span>✅ No app to install</span><span>🔒 Both people consent</span><span>🙏 Polite, never pushy</span>
+      </div>
     </div>
 
-    <h2>Things to say as Rahul</h2>
-    <ul class="hm-say">
-      <li>“Maine Sunil Das ko paanch hazaar udhaar diye, pandrah January tak lautayega.”</li>
-      <li>“Sunil ne do hazaar lautaye.”</li>
-      <li>“Kya tay hua tha?”</li>
-      <li>“Meena ko aath hazaar mahina, aur mahine mein do chhutti paid.”</li>
-    </ul>
-
-    <div class="hm-links">
-      <a href="/demo">Two-phone demo view (laptop) →</a>
-      <a href="https://github.com/adityaxone/zubaan">Source code on GitHub →</a>
+    <div class="hero-phone" aria-hidden="true">
+      <div class="mock">
+        <div class="mock-top"><div class="mock-av">R</div><div><b>Rahul</b><small>Speaks हिंदी</small></div></div>
+        <div class="mock-chat">
+          <div class="mb me s1">🎤 Maine Sunil ko paanch hazaar udhaar diye, pandrah January tak lautayega</div>
+          <div class="mb bot s2">मैंने समझा: आपने सुनील को <b>₹5,000</b> उधार दिए। वो <b>15 जनवरी, शुक्रवार</b> तक लौटाएँगे। सही है?</div>
+          <div class="mb chips s3"><span class="yes">✅ हाँ</span><span>❌ नहीं</span></div>
+          <div class="mb rcpt s4"><div class="r-h">🧾 Receipt <em>✅ Agreed</em></div><div class="r-a">₹5,000</div><div class="r-s">Sunil → Rahul · 15 Jan</div><div class="r-v">🔊 Rahul &nbsp;·&nbsp; 🔊 Sunil</div></div>
+        </div>
+        <div class="mock-bar"><span>Type a message…</span><i>🎤</i></div>
+      </div>
+      <div class="float f1">🗣️ Sunil hears it in বাংলা</div>
+      <div class="float f2">🔊 Both voices saved</div>
     </div>
-    <p class="hm-foot">A record of what both agreed, not a legal contract. No real money moves. This public demo shares one set of sample users, so anyone with the link sees the same chats.</p>
-  </main>
+  </header>
+
+  <section class="story">
+    <div class="story-card">
+      <div class="k">The problem</div>
+      <h2>Friends lend money with words, not paper.</h2>
+      <div class="convo">
+        <p class="c-r">“Here’s ₹5,000. Give it back by January, okay?” <small>Rahul · November</small></p>
+        <p class="c-l">“Haan, pakka!” <small>Sunil · November</small></p>
+        <p class="c-r">“Sunil… it was ₹5,000, remember?” <small>Rahul · March</small></p>
+        <p class="c-l">“I thought it was ₹4,000… and you said March?” <small>Sunil · March</small></p>
+      </div>
+      <p class="muted">Nobody is lying. People just forget — and the friendship gets hurt.</p>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="k">How it works</div>
+    <h2>Four steps. No typing.</h2>
+    <div class="steps">
+      <div class="step"><span class="ico">🗣️</span><b>Say it</b><p>Tap the mic and say the promise, the way you’d say it to a friend.</p></div>
+      <div class="step"><span class="ico">🔁</span><b>Hear it back</b><p>Zubaan repeats the amount and date — with the weekday — so nothing is misheard.</p></div>
+      <div class="step"><span class="ico">🤝</span><b>They agree</b><p>Your friend hears it in their own language and says yes — or their version.</p></div>
+      <div class="step"><span class="ico">🧾</span><b>Both keep it</b><p>A receipt with both voices, polite reminders, and “what did we agree?” anytime.</p></div>
+    </div>
+  </section>
+
+  <section id="try" class="try">
+    <div class="k">Try it now</div>
+    <h2>Grab two phones. Be Rahul and Sunil.</h2>
+    <p class="muted">Open one person on each phone (or two browser tabs). Tap <b>Start</b>, then the 🎤 — or tap a suggestion.</p>
+    <div class="people">
+      <a class="person" href="/u/rahul"><span class="av">R</span><div><b>Rahul</b><small>Lends the money · Hindi / Hinglish</small></div><i>Start here →</i></a>
+      <a class="person" href="/u/sunil"><span class="av b">S</span><div><b>Sunil Das</b><small>Borrows · hears it in Bengali</small></div><i>Phone 2 →</i></a>
+      <a class="person" href="/u/meena"><span class="av c">M</span><div><b>Meena</b><small>House help · wage deal in Tamil</small></div><i>Open →</i></a>
+    </div>
+    <div class="try-more">
+      <div class="say">
+        <b>Things to say as Rahul</b>
+        <span>“Maine Sunil Das ko paanch hazaar udhaar diye, pandrah January tak lautayega.”</span>
+        <span>“Sunil ne do hazaar lautaye.”</span>
+        <span>“Kya tay hua tha?”</span>
+      </div>
+      <a class="demo-link" href="/demo">🖥️ On a laptop? Open the two-phone view →</a>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="v"><b>🗣️ Talk, don’t type</b><p>Made for people who’d rather speak than fill forms — mixed Hinglish included.</p></div>
+    <div class="v"><b>🌏 Two languages, one deal</b><p>Each person hears the same promise in their own language.</p></div>
+    <div class="v"><b>🔒 Fair to both</b><p>Consent first, tamper-evident voice clips, and it never takes sides.</p></div>
+    <div class="v"><b>🙏 Kind reminders</b><p>At most three polite nudges. No interest, threats or shaming — ever.</p></div>
+  </section>
+
+  <footer class="foot">
+    <div><b>ज़ुबान · Zubaan</b><p>A record of what both people agreed — not a legal contract. No real money moves. This public demo shares one set of sample people.</p></div>
+    <div class="foot-links"><a href="/demo">Two-phone demo</a><a href="https://github.com/adityaxone/zubaan">Source code</a></div>
+  </footer>
 </body>
 </html>
