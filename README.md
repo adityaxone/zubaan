@@ -42,11 +42,19 @@ Then open http://localhost:3000/demo. No API keys are needed: without them it ru
 
 ### Modes
 
-| Piece | With keys in `.env` | Without keys (offline) |
-|---|---|---|
-| Speech-to-text | Sarvam AI (code-mixed Indian speech, language auto-detected) | Browser speech recognition (Chrome/Edge), or type what you said |
-| Voice replies | Sarvam AI text-to-speech | Browser speech synthesis (Hindi works on most laptops; Bengali and Tamil depend on the device, and the caption always shows) |
-| Understanding | Claude (dialect words, free-form speech), with the rules as a fallback | Rule-based parser for Hinglish, Banglish, Devanagari, Bengali and Tamil numbers, dates and yes/no |
+Zubaan picks the best option it has for each piece, in this order: your own API key, then Vercel AI Gateway, then the free browser/rules fallback. It always works with nothing set up.
+
+| Piece | With your own key | Vercel AI Gateway (no keys) | Fallback (nothing set up) |
+|---|---|---|---|
+| Speech-to-text | Sarvam AI (`SARVAM_API_KEY`) | ElevenLabs Scribe v2 | Browser speech recognition (Chrome/Edge), or type |
+| Voice replies | Sarvam AI (`SARVAM_API_KEY`) | ElevenLabs v3 (Hindi, Bengali, Tamil, English) | Phone's built-in voice (reads the English subtitle if it has no voice for the language) |
+| Understanding | Claude (`ANTHROPIC_API_KEY`) | Claude Opus 5.5 | Rule-based parser for Hinglish, Banglish, Devanagari, Bengali and Tamil |
+
+**Turning on the better models later.** Either:
+- **Vercel AI Gateway (no keys):** add a card in Vercel → AI Gateway (optionally set a monthly budget there). The deployed site checks every 10 minutes and switches over by itself; no redeploy. Without a card the gateway refuses requests and the app stays on the fallback.
+- **Your own keys:** in Vercel → zubaan → Settings → Environment Variables, add `SARVAM_API_KEY` and/or `ANTHROPIC_API_KEY`, then redeploy. Locally, put them in `.env`.
+
+Model choices can be changed with `ZUBAAN_STT_MODEL`, `ZUBAAN_TTS_MODEL`, `ZUBAAN_TTS_VOICE` and `ZUBAAN_LLM_MODEL`. If an AI service fails, the reason appears in the audit log on `/demo`.
 
 Copy `.env.example` to `.env` and fill in `SARVAM_API_KEY` and/or `ANTHROPIC_API_KEY`. The **Mock mode** button in Demo controls (or `MOCK_PROVIDERS=true`) forces the offline modes, so the demo still works if the Wi-Fi or an API fails on stage. The Claude call has server-side refusal fallback turned on (`fallbacks: "default"`).
 
