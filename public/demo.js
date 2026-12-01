@@ -1,5 +1,10 @@
 const $ = id => document.getElementById(id);
-const post = (url, body = {}) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json().catch(() => ({})));
+// Demo controls can be locked with a key on public deploys: open /demo?key=...
+const qKey = new URLSearchParams(location.search).get('key');
+if (qKey) localStorage.setItem('zb-admin-key', qKey);
+const adminKey = localStorage.getItem('zb-admin-key') || '';
+const post = (url, body = {}) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-key': adminKey }, body: JSON.stringify(body) })
+  .then(async r => { const j = await r.json().catch(() => ({})); if (r.status === 403) alert('Demo controls are locked. Open /demo?key=<your key>.'); return j; });
 const GOOD = { durationMs: 3200, trimmedMs: 2600, speechRatio: 0.62, snrDb: 24 };
 const NOISY = { durationMs: 3500, trimmedMs: 3500, speechRatio: 0.04, snrDb: 2.1 };
 

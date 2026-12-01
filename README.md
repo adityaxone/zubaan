@@ -6,13 +6,15 @@ Rahul says a deal out loud in Hinglish. Zubaan reads it back to him, then reads 
 
 ## Try it live
 
-**https://zubaan-fr-6d4e.vercel.app**
+**https://zubaan-app.vercel.app**
 
-- Rahul's phone: https://zubaan-fr-6d4e.vercel.app/u/rahul
-- Sunil's phone: https://zubaan-fr-6d4e.vercel.app/u/sunil
-- Two-phone demo with controls: https://zubaan-fr-6d4e.vercel.app/demo
+- Rahul's phone: https://zubaan-app.vercel.app/u/rahul
+- Sunil's phone: https://zubaan-app.vercel.app/u/sunil
+- Two-phone demo view: https://zubaan-app.vercel.app/demo
 
-Open Rahul and Sunil on two phones (or two tabs), tap **Tap to start**, and hold the button to talk. The live site runs in offline mode (browser speech, no API keys) on Vercel, with data kept in Vercel Blob.
+Open Rahul and Sunil on two phones (or two tabs), tap **Tap to start**, and hold the button to talk. The live site runs in offline mode (browser speech, no API keys) on Vercel, with data kept in Vercel Blob. It's a shared demo: everyone who opens it sees the same sample users.
+
+The demo controls (reset, fast-forward, mock mode) are locked on the live site. Open `/demo?key=<ADMIN_KEY>` once on your laptop to unlock them; the key is set as the `ADMIN_KEY` environment variable in Vercel.
 
 ## Run it
 
@@ -28,6 +30,7 @@ Then open http://localhost:3000/demo. Tap **Tap to start** on each phone once, s
 - `/demo` shows two phones side by side, plus demo controls, a script for each acceptance test, the deals table and the audit log.
 - `/u/rahul`, `/u/sunil`, `/u/meena`, `/u/sunilv` open one phone each.
 - `npm test` runs the acceptance scenarios end to end against a real server in offline mode (43 checks).
+- `ZUBAAN_TEST_URL=https://zubaan-app.vercel.app ADMIN_KEY=... npm test` runs the same checks against the live site (this resets its data).
 
 ### With Docker
 

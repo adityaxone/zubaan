@@ -14,13 +14,17 @@ const TWO_WEEKS = dateText(addDays(TODAY, 14), 'hi', TODAY);
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PORT = 3999;
-const BASE = `http://localhost:${PORT}`;
+// ZUBAAN_TEST_URL=https://... runs the same checks against a deployed site (it resets that site's data)
+const REMOTE = process.env.ZUBAAN_TEST_URL || '';
+const BASE = REMOTE || `http://localhost:${PORT}`;
+const envFile = path.join(here, '..', '.env');
+const ADMIN = process.env.ADMIN_KEY || (fs.existsSync(envFile) ? (fs.readFileSync(envFile, 'utf8').match(/^ADMIN_KEY=(.*)$/m)?.[1] || '').trim() : '');
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'zubaan-test-'));
-const server = spawn(process.execPath, [path.join(here, '..', 'server.js')], {
+const server = REMOTE ? null : spawn(process.execPath, [path.join(here, '..', 'server.js')], {
   env: { ...process.env, PORT: String(PORT), ZUBAAN_DATA: dataDir, MOCK_PROVIDERS: 'true', SARVAM_API_KEY: '', ANTHROPIC_API_KEY: '' },
   stdio: ['ignore', 'pipe', 'inherit'],
 });
-await new Promise((res, rej) => { server.stdout.on('data', d => String(d).includes('running') && res()); server.on('exit', rej); });
+if (server) await new Promise((res, rej) => { server.stdout.on('data', d => String(d).includes('running') && res()); server.on('exit', rej); });
 
 const GOOD = { durationMs: 3200, speechRatio: 0.6, snrDb: 25 };
 const NOISY = { durationMs: 3500, speechRatio: 0.04, snrDb: 2 };
@@ -33,7 +37,7 @@ function toneWav(seconds = 1.5, hz = 220) {
   return b.toString('base64');
 }
 let toneHz = 200;
-const post = (p, body) => fetch(BASE + p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
+const post = (p, body) => fetch(BASE + p, { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-key': ADMIN }, body: JSON.stringify(body) }).then(r => r.json());
 const get = p => fetch(BASE + p).then(r => r.json());
 const voice = (user, text, metrics = GOOD) => post('/api/voice', { user, browserTranscript: text, metrics, audio: toneWav(1.5, (toneHz += 10)) });
 const act = (user, action) => post('/api/act', { user, action });
@@ -50,6 +54,7 @@ function check(name, cond, detail = '') {
 const show = m => `[${m.lang}] ${m.text}\n      [en] ${m.en}`;
 
 try {
+  if (REMOTE) { await post('/api/admin/reset', {}); await post('/api/admin/clock', { mode: 'real' }); console.log(`Testing ${REMOTE}`); }
   console.log('\n1. Hinglish udhaar → read-back → Bengali confirm → receipts with clips');
   await voice('rahul', 'Maine Sunil ko paanch hazaar udhaar diye, pandrah January tak lautayega.');
   let [m] = await lastBot('rahul');
@@ -188,7 +193,8 @@ try {
   failed++;
   console.error(e);
 } finally {
-  server.kill();
+  if (REMOTE) { await post('/api/admin/clock', { mode: 'real' }); await post('/api/admin/reset', {}); }
+  server?.kill();
   fs.rmSync(dataDir, { recursive: true, force: true });
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);

@@ -1,0 +1,13 @@
+{
+  "name": "Zubaan",
+  "short_name": "Zubaan",
+  "description": "Spoken money promises, agreed by both.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#efe9df",
+  "theme_color": "#0b5d4b",
+  "icons": [
+    { "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -57,8 +57,19 @@ async function poll() {
   } catch { }
 }
 
+// Poll fast while things are happening, then slow down when nothing changes.
+let pollDelay = 1500, lastChange = Date.now();
+const bump = () => { pollDelay = 1500; lastChange = Date.now(); };
+async function pollLoop() {
+  if (!document.hidden) { const n = messages.length; await poll(); if (messages.length !== n) bump(); }
+  const idle = Date.now() - lastChange;
+  pollDelay = idle < 20000 ? 1500 : idle < 120000 ? 4000 : 10000;
+  setTimeout(pollLoop, pollDelay);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { bump(); poll(); } });
+
 function connect() {
-  setInterval(() => { if (!document.hidden) poll(); }, 2000);
+  pollLoop();
   if (config.realtime === false) return; // serverless host: polling only
   const es = new EventSource(`/api/stream?user=${uid}`);
   es.onmessage = ev => {
@@ -161,6 +172,7 @@ async function act(action, m) {
   await post('/api/act', { user: uid, action });
 }
 async function post(url, body) {
+  bump();
   try { await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
   catch (e) { console.error(e); }
 }

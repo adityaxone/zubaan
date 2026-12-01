@@ -21,7 +21,10 @@ if (!S.BLOB) R.start(); // on Vercel, reminders are checked on each request inst
 
 const PORT = +(process.env.PORT || 3000);
 const PUBLIC = path.join(here, 'public');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.wav': 'audio/wav', '.svg': 'image/svg+xml', '.json': 'application/json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.wav': 'audio/wav', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+
+// Optional key that locks the demo controls (reset, clock, mock mode) on a public deploy.
+const ADMIN_KEY = process.env.ADMIN_KEY || '';
 
 // ---- live updates (long-running server only) ----
 const streams = new Map(); // uid -> Set(res)
@@ -44,7 +47,7 @@ async function body(req) {
 }
 const userExists = id => S.db().users.some(u => u.id === id);
 const publicUser = u => ({ id: u.id, name: u.name, phone: u.phone, language: u.language });
-const config = () => ({ ...P.status(), realtime: !S.BLOB, langs: LANG_NAMES, now: S.now(), today: todayIST(S.now()) });
+const config = () => ({ ...P.status(), realtime: !S.BLOB, locked: !!ADMIN_KEY, langs: LANG_NAMES, now: S.now(), today: todayIST(S.now()) });
 
 function serveFile(res, file) {
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end('not found'); }
@@ -67,11 +70,13 @@ async function route(req, res) {
 
   if (req.method === 'POST') {
     const b = await body(req);
+    const locked = ['/api/admin/reset', '/api/admin/clock', '/api/admin/mock'];
+    if (ADMIN_KEY && locked.includes(p) && req.headers['x-admin-key'] !== ADMIN_KEY) return json(res, 403, { error: 'demo controls are locked: open /demo?key=<your key>' });
     return mutate(() => post(p, b, res));
   }
   if (req.method !== 'GET') { res.writeHead(405); return res.end(); }
 
-  if (p === '/') { res.writeHead(302, { location: '/demo' }); return res.end(); }
+  if (p === '/') return serveFile(res, path.join(PUBLIC, 'index.html'));
   if (p === '/demo') return serveFile(res, path.join(PUBLIC, 'demo.html'));
   if (/^\/u\/[a-z0-9]+$/.test(p)) return serveFile(res, path.join(PUBLIC, 'app.html'));
   if (p.startsWith('/static/')) return serveFile(res, path.join(PUBLIC, path.normalize(p.slice(8)).replace(/^(\.\.[\/\\])+/, '')));
