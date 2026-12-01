@@ -185,7 +185,7 @@ export default function handler(req, res) {
 if (!process.env.VERCEL) {
   http.createServer(handler).listen(PORT, () => {
     const st = P.status();
-    console.log(`Zubaan running: http://localhost:${PORT}/demo`);
+    console.log(`Zubaan running: http://localhost:${PORT}  (two-phone view: /demo)`);
     console.log(`  speech-to-text: ${st.stt} · text-to-speech: ${st.tts} · understanding: ${st.llm}${st.mock ? ' (MOCK_PROVIDERS on)' : ''}`);
   });
   for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { S.flush(); process.exit(0); });

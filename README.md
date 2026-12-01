@@ -25,7 +25,7 @@ npm install
 npm start
 ```
 
-Then open http://localhost:3000/demo. Tap **Tap to start** on each phone once, so the page is allowed to play sound.
+Then open http://localhost:3000 for the home page, or http://localhost:3000/demo for the two-phone view. Tap **Start** on each phone once, so the page is allowed to play sound.
 
 - `/demo` shows two phones side by side, plus demo controls, a script for each acceptance test, the deals table and the audit log.
 - `/u/rahul`, `/u/sunil`, `/u/meena`, `/u/sunilv` open one phone each.
@@ -38,7 +38,7 @@ Then open http://localhost:3000/demo. Tap **Tap to start** on each phone once, s
 docker compose up --build
 ```
 
-Then open http://localhost:3000/demo. No API keys are needed: without them it runs in offline mode. To use Sarvam or Claude, put the keys in a `.env` file next to `docker-compose.yml`. Keys are passed in when the container starts and are never copied into the image. Deals, voice clips and the audit log are kept in the `zubaan-data` volume. `docker compose down -v` deletes them.
+Then open http://localhost:3000 (the home page). No API keys are needed: without them it runs in offline mode. To use Sarvam or Claude, put the keys in a `.env` file next to `docker-compose.yml`. Keys are passed in when the container starts and are never copied into the image. Deals, voice clips and the audit log are kept in the `zubaan-data` volume. `docker compose down -v` deletes them.
 
 ### Modes
 
