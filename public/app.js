@@ -296,10 +296,12 @@ if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
 // 'both':   record a clip and let the browser transcribe at the same time (desktop Chrome/Edge/Safari)
 // 'words':  browser transcription only (Android can't share the mic), no clip kept
 // 'none':   this browser can't do speech: type instead
+// Brave and Opera expose the speech API but have no speech service behind it, so it always fails.
+const brokenSR = !!navigator.brave || /\bOPR\/|\bOpera\b/.test(navigator.userAgent);
 function voiceMode() {
   if (!window.isSecureContext) return 'none';
   if (config.stt === 'sarvam') return navigator.mediaDevices?.getUserMedia ? 'server' : 'none';
-  if (!SR) return 'none';
+  if (!SR || brokenSR) return 'none';
   return isAndroid ? 'words' : 'both';
 }
 
@@ -319,7 +321,7 @@ $('cancelRec').onclick = () => stopRec(true);
 async function startRec() {
   const mode = voiceMode();
   if (mode === 'none') {
-    toast(window.isSecureContext ? 'This browser can’t understand speech. Open the page in Chrome or Edge, or type your message.' : 'Voice needs a secure (https) link. Type your message instead.', 6000);
+    toast(window.isSecureContext ? (brokenSR ? 'Brave and Opera can’t turn speech into text. Open this page in Chrome or Edge for voice, or type your message.' : 'This browser can’t understand speech. Open the page in Chrome or Edge, or type your message.') : 'Voice needs a secure (https) link. Type your message instead.', 6000);
     $('textIn').focus(); return;
   }
   speechSynthesis?.cancel(); currentAudio?.pause();
@@ -365,7 +367,8 @@ function startRecognition(r) {
   s.onerror = e => {
     r.error = e.error;
     if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Microphone is blocked. Allow it from the 🔒 icon next to the address, or type instead.', 7000);
-    else if (e.error === 'network') toast('Voice recognition couldn’t reach its service. Check the internet, or type instead.', 6000);
+    else if (e.error === 'network') toast('Speech recognition couldn’t reach its service. Use Chrome or Edge with internet, or type instead.', 6000);
+    else if (e.error === 'audio-capture') toast('No microphone found. On Windows check Settings → Privacy & security → Microphone, or type instead.', 8000);
     else if (e.error === 'language-not-supported') toast('This browser can’t recognise this language. Try Chrome, or type.', 6000);
   };
   s.onend = () => done();
