@@ -81,6 +81,13 @@ async function route(req, res) {
   if (/^\/u\/[a-z0-9]+$/.test(p)) return serveFile(res, path.join(PUBLIC, 'app.html'));
   if (p.startsWith('/static/')) return serveFile(res, path.join(PUBLIC, path.normalize(p.slice(8)).replace(/^(\.\.[\/\\])+/, '')));
 
+  // On Vercel, reads reload the state from storage. Queue them with the writes so a
+  // phone's polling never swaps the state out from under a change that's in progress.
+  if (S.BLOB) return serial(() => readApi(req, res, p, q));
+  return readApi(req, res, p, q);
+}
+
+async function readApi(req, res, p, q) {
   if (S.BLOB) {
     await S.refresh();
     // serverless: fire any reminders that are due, and save if one went out

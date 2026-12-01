@@ -51,6 +51,8 @@ function check(name, cond, detail = '') {
   if (cond) { passed++; console.log(`  ✓ ${name}`); }
   else { failed++; console.log(`  ✗ ${name}${detail ? `\n      ${detail}` : ''}`); }
 }
+// Like two open phones: keep polling both chats while the flow runs.
+const poller = setInterval(() => { for (const u of ['rahul', 'sunil']) fetch(BASE + '/api/state?user=' + u).catch(() => {}); }, 400);
 const show = m => `[${m.lang}] ${m.text}\n      [en] ${m.en}`;
 
 try {
@@ -193,6 +195,7 @@ try {
   failed++;
   console.error(e);
 } finally {
+  clearInterval(poller);
   if (REMOTE) { await post('/api/admin/clock', { mode: 'real' }); await post('/api/admin/reset', {}); }
   server?.kill();
   fs.rmSync(dataDir, { recursive: true, force: true });
