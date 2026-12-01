@@ -179,7 +179,7 @@ async function post(p, b, res) {
 
 export default function handler(req, res) {
   P.setRequestToken(req.headers['x-vercel-oidc-token']); // signs AI Gateway calls on Vercel
-  return route(req, res).catch(e => { console.error(e); if (!res.headersSent) json(res, 500, { error: e.message }); else res.end(); });
+  return P.checkGateway().catch(() => {}).then(() => route(req, res)).catch(e => { console.error(e); if (!res.headersSent) json(res, 500, { error: e.message }); else res.end(); });
 }
 
 if (!process.env.VERCEL) {
