@@ -21,7 +21,7 @@ if (!S.BLOB) R.start(); // on Vercel, reminders are checked on each request inst
 
 const PORT = +(process.env.PORT || 3000);
 const PUBLIC = path.join(here, 'public');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.wav': 'audio/wav', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.wav': 'audio/wav', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json' };
 
 // Optional key that locks the demo controls (reset, clock, mock mode) on a public deploy.
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
@@ -101,7 +101,7 @@ async function readApi(req, res, p, q) {
     if (!S.BLOB) return serveFile(res, path.join(S.AUDIO_DIR, path.basename(p)));
     const buf = await S.readAudio(p);
     if (!buf) { res.writeHead(404); return res.end('not found'); }
-    res.writeHead(200, { 'content-type': 'audio/wav', 'cache-control': 'private, max-age=86400' });
+    res.writeHead(200, { 'content-type': p.endsWith('.mp3') ? 'audio/mpeg' : 'audio/wav', 'cache-control': 'private, max-age=86400' });
     return res.end(buf);
   }
   if (p === '/api/state') {
@@ -178,6 +178,7 @@ async function post(p, b, res) {
 }
 
 export default function handler(req, res) {
+  P.setRequestToken(req.headers['x-vercel-oidc-token']); // signs AI Gateway calls on Vercel
   return route(req, res).catch(e => { console.error(e); if (!res.headersSent) json(res, 500, { error: e.message }); else res.end(); });
 }
 

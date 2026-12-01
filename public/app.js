@@ -204,7 +204,7 @@ function thinking(on) {
   const t = $('typing'); if (!t) return;
   t.hidden = !on;
   clearTimeout(thinking.tm);
-  if (on) { thinking.tm = setTimeout(() => (t.hidden = true), 12000); scrollDown(); }
+  if (on) { thinking.tm = setTimeout(() => (t.hidden = true), 30000); scrollDown(); }
 }
 async function verify(btn) {
   btn.textContent = '…';
@@ -300,7 +300,10 @@ if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
 const brokenSR = !!navigator.brave || /\bOPR\/|\bOpera\b/.test(navigator.userAgent);
 function voiceMode() {
   if (!window.isSecureContext) return 'none';
-  if (config.stt === 'sarvam') return navigator.mediaDevices?.getUserMedia ? 'server' : 'none';
+  if (config.stt === 'sarvam' || config.stt === 'gateway') {
+    if (!navigator.mediaDevices?.getUserMedia) return 'none';
+    return SR && !brokenSR && !isAndroid ? 'both' : 'server'; // server transcribes; browser only shows live words
+  }
   if (!SR || brokenSR) return 'none';
   return isAndroid ? 'words' : 'both';
 }
@@ -401,7 +404,7 @@ async function stopRec(cancel = false) {
     const pcm = resample(raw, r.sr, 16000);
     const { metrics, trimmed } = analyse(pcm, 16000);
     payload = { user: uid, metrics, audio: metrics.tooShort ? null : wavBase64(trimmed, 16000), browserTranscript: transcript };
-    if (r.mode === 'both' && !transcript && !metrics.tooShort && metrics.speechRatio >= 0.12 && metrics.snrDb >= 6) {
+    if (r.mode === 'both' && config.stt === 'browser' && !transcript && !metrics.tooShort && metrics.speechRatio >= 0.12 && metrics.snrDb >= 6) {
       // heard a voice but the browser couldn't turn it into words: keep the clip, ask for the words
       pendingVoice = payload;
       $('hint').hidden = false;
